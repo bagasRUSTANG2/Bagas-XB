@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Bagas Burhanis Sultan</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0f0f0f;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(0,0,0,0.7);
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+
+    nav h1{
+      color:#00ffd5;
+      font-size:28px;
+      letter-spacing:2px;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#00ffd5;
+    }
+
+    section{
+      min-height:100vh;
+      padding:120px 10%;
+    }
+
+    /* HOME */
+    .home{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:40px;
+    }
+
+    .home-text{
+      flex:1;
+    }
+
+    .home-text h2{
+      font-size:55px;
+      margin-bottom:10px;
+    }
+
+    .home-text span{
+      color:#00ffd5;
+    }
+
+    .home-text p{
+      margin-top:20px;
+      font-size:20px;
+      color:#cfcfcf;
+      line-height:1.7;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:30px;
+      padding:14px 35px;
+      background:#00ffd5;
+      color:black;
+      border-radius:40px;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      box-shadow:0 0 20px #00ffd5;
+    }
+
+    /* FOTO PROFILE 2 */
+    .profile-container{
+      flex:1;
+      display:flex;
+      gap:25px;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .profile img{
+      width:250px;
+      height:250px;
+      object-fit:cover;
+      border-radius:50%;
+      border:5px solid #00ffd5;
+      box-shadow:0 0 35px #00ffd5;
+      transition:0.3s;
+    }
+
+    .profile img:hover{
+      transform:scale(1.05);
+    }
+
+    /* TITLE */
+    .title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .title h2{
+      font-size:42px;
+      color:#00ffd5;
+    }
+
+    /* BIODATA */
+    .bio-card{
+      background:#1b1b1b;
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 0 20px rgba(0,255,213,0.2);
+    }
+
+    .bio-card table{
+      width:100%;
+      font-size:20px;
+    }
+
+    .bio-card td{
+      padding:15px;
+      border-bottom:1px solid #333;
+    }
+
+    /* SKILLS */
+    .skill{
+      margin-bottom:25px;
+    }
+
+    .skill-name{
+      margin-bottom:10px;
+      font-size:20px;
+    }
+
+    .bar{
+      width:100%;
+      background:#222;
+      border-radius:20px;
+      overflow:hidden;
+    }
+
+    .fill{
+      height:20px;
+      background:linear-gradient(90deg,#00ffd5,#00a2ff);
+      border-radius:20px;
+    }
+
+    /* PORTFOLIO */
+    .portfolio-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:#1b1b1b;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.3s;
+      box-shadow:0 0 15px rgba(0,255,213,0.1);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px #00ffd5;
+    }
+
+    .card img{
+      width:100%;
+      height:200px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:20px;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+      color:#00ffd5;
+    }
+
+    /* CONTACT */
+    .contact-box{
+      background:#1b1b1b;
+      padding:40px;
+      border-radius:20px;
+      text-align:center;
+      box-shadow:0 0 20px rgba(0,255,213,0.2);
+    }
+
+    .contact-box p{
+      margin:15px 0;
+      font-size:20px;
+    }
+
+    footer{
+      text-align:center;
+      padding:20px;
+      background:#000;
+      color:#aaa;
+    }
+
+    @media(max-width:768px){
+      .home{
+        flex-direction:column-reverse;
+        text-align:center;
+      }
+
+      .home-text h2{
+        font-size:40px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>Bagas.</h1>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#biodata">Biodata</a></li>
+      <li><a href="#skill">Skill</a></li>
+      <li><a href="#portfolio">Portofolio</a></li>
+      <li><a href="#contact">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <section class="home" id="home">
+
+    <div class="home-text">
+      <h2>Halo, Saya <span>Bagas Burhanis Sultan</span></h2>
+
+      <p>
+        "Jangan takut gagal, takutlah jika tidak pernah mencoba."
+      </p>
+
+      <a href="#portfolio" class="btn">Lihat Karya</a>
+    </div>
+
+    <!-- DUA FOTO PROFILE -->
+    <div class="profile-container">
+
+      <div class="profile">
+        <img src="c:\Users\TEFA 21\Downloads\WhatsApp Image 2026-05-19 at 08.25.19.jpeg" alt="Profile 1">
+        <img src="" alt="Profile 1">
+      </div>
+
+      <div class="profile">
+        <img src="c:\Users\TEFA 21\Downloads\WhatsApp Image 2026-05-19 at 08.25.59.jpeg" alt="Profile 2">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BIODATA -->
+  <section id="biodata">
+s
+    <div class="title">
+      <h2>Biodata</h2>
+    </div>
+
+    <div class="bio-card">
+
+      <table>
+        <tr>
+          <td>Nama Lengkap</td>
+          <td>: Bagas Burhanis Sultan</td>
+        </tr>
+
+        <tr>
+          <td>Kelas</td>
+          <td>: X B</td>
+        </tr>
+
+        <tr>
+          <td>Jurusan</td>
+          <td>: TKJ</td>
+        </tr>
+
+        <tr>
+          <td>Hobi</td>
+          <td>: Gaming, Editing, Desain</td>
+        </tr>
+
+        <tr>
+          <td>Cita-cita</td>
+          <td>: Programmer & Network Engineer</td>
+        </tr>
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- SKILL -->
+  <section id="skill">
+
+    <div class="title">
+      <h2>My Skills</h2>
+    </div>
+
+    <div class="skill">
+      <div class="skill-name">HTML</div>
+      <div class="bar">
+        <div class="fill" style="width:90%"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-name">Desain</div>
+      <div class="bar">
+        <div class="fill" style="width:80%"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-name">Editing</div>
+      <div class="bar">
+        <div class="fill" style="width:85%"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-name">Gaming</div>
+      <div class="bar">
+        <div class="fill" style="width:95%"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-name">Public Speaking</div>
+      <div class="bar">
+        <div class="fill" style="width:75%"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+
+    <div class="title">
+      <h2>Portofolio</h2>
+    </div>
+
+    <div class="portfolio-container">
+
+      <div class="card">
+        <img src="https://picsum.photos/400/300?1">
+        <div class="card-content">
+          <h3>Project Website</h3>
+          <p>Membuat website modern menggunakan HTML & CSS.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/300?2">
+        <div class="card-content">
+          <h3>Desain Poster</h3>
+          <p>Desain poster aesthetic dan modern untuk sekolah.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/300?3">
+        <div class="card-content">
+          <h3>Foto Kegiatan</h3>
+          <p>Dokumentasi kegiatan dan event sekolah.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/300?4">
+        <div class="card-content">
+          <h3>Sertifikat</h3>
+          <p>Sertifikat lomba dan pelatihan IT.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+
+    <div class="title">
+      <h2>Kontak</h2>
+    </div>
+
+    <div class="contact-box">
+
+      <p><b>Nama:</b> Bagas Burhanis Sultan</p>
+      <p><b>Kelas:</b> X B</p>
+      <p><b>Jurusan:</b> TKJ</p>
+      <p><b>Email:</b> bagas@gmail.com</p>
+      <p><b>Instagram:</b> @bagassultan</p>
+      <p><b>No HP:</b> 08xxxxxxxxxx</p>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 | Portfolio Bagas Burhanis Sultan
+  </footer>
+
+</body>
+</html>
